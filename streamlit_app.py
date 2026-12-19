@@ -16,19 +16,22 @@ session = cnx.session()
 # my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
 my_dataframe = session.table("smoothies.public.fruit_options")
 pd_df = my_dataframe.to_pandas()
-st.dataframe(data=pd_df, use_container_width=True)
-st.stop()
-
 
 # st.dataframe(data=my_dataframe, use_container_width=True)
 
 name_on_order = st.text_input("Name on Smoothie")
 st.write("The name on smoothie will be:", name_on_order)
 
-ingredients_list = st.multiselect (
+# ingredients_list = st.multiselect (
+#     "Choose up to 5 ingredients",
+#     my_dataframe,
+#     max_selections = 5
+# )
+
+ingredients_list = st.multiselect(
     "Choose up to 5 ingredients",
-    my_dataframe,
-    max_selections = 5
+    pd_df['FRUIT_NAME'],
+    max_selections=5
 )
 
 # if ingredients_list is not null...
